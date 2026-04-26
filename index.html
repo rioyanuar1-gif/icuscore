@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>ICU Smart CDSS</title>
+
+<style>
+body {font-family:Arial;background:#eef2f7;padding:20px;}
+.container {max-width:1300px;margin:auto;}
+h1{text-align:center;color:#003049;}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+gap:15px;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:12px;
+box-shadow:0 4px 10px rgba(0,0,0,0.05);
+}
+
+label{display:block;margin-top:8px;font-weight:bold;}
+small{font-size:12px;color:#666;}
+select,input{width:100%;padding:7px;margin-top:4px;}
+
+button{
+width:100%;padding:14px;margin-top:15px;
+border:none;border-radius:10px;
+font-size:16px;
+}
+.btn-primary{background:#0077b6;color:white;}
+.btn-secondary{background:#adb5bd;color:white;}
+
+.result{
+margin-top:20px;padding:20px;
+background:#edf6f9;border-radius:12px;
+}
+
+.normal {background:#e6f4ea;color:#1b5e20;padding:8px;border-radius:8px;margin:5px 0;}
+.warning {background:#fff3cd;color:#856404;padding:8px;border-radius:8px;margin:5px 0;}
+.danger {background:#f8d7da;color:#721c24;padding:8px;border-radius:8px;margin:5px 0;}
+
+.chat-box{
+margin-top:15px;
+background:#ffffff;
+border-radius:10px;
+padding:15px;
+height:220px;
+overflow-y:auto;
+box-shadow:inset 0 0 5px rgba(0,0,0,0.1);
+}
+.chat-ai{background:#e0fbfc;padding:10px;border-radius:10px;margin-top:10px;}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>🧠 ICU SMART CDSS</h1>
+
+<div class="card">
+<h3>👤 Identitas</h3>
+<input id="nama" placeholder="Nama">
+<input id="rm" placeholder="No RM">
+</div>
+
+<div class="grid">
+
+<!-- MORSE -->
+<div class="card">
+<h3>⚠️ Morse Fall Scale</h3>
+<select id="m1"><option value="0">Riwayat jatuh: Tidak</option><option value="25">Ya</option></select>
+<select id="m2"><option value="0">Diagnosis sekunder: Tidak</option><option value="15">Ya</option></select>
+<select id="m3"><option value="0">Alat bantu: Tidak</option><option value="15">Tongkat</option><option value="30">Furniture</option></select>
+<select id="m4"><option value="0">IV line: Tidak</option><option value="20">Ya</option></select>
+<select id="m5"><option value="0">Gaya jalan normal</option><option value="10">Lemah</option><option value="20">Terganggu</option></select>
+<select id="m6"><option value="0">Mental sadar</option><option value="15">Overestimate</option></select>
+</div>
+
+<!-- BRADEN -->
+<div class="card">
+<h3>🛏️ Braden Scale</h3>
+<select id="b1"><option value="1">Sensorik buruk</option><option value="4">Normal</option></select>
+<select id="b2"><option value="1">Kelembaban tinggi</option><option value="4">Normal</option></select>
+<select id="b3"><option value="1">Bed rest</option><option value="4">Aktif</option></select>
+<select id="b4"><option value="1">Imobilisasi</option><option value="4">Bebas</option></select>
+<select id="b5"><option value="1">Nutrisi buruk</option><option value="4">Baik</option></select>
+<select id="b6"><option value="1">Gesekan tinggi</option><option value="3">Normal</option></select>
+</div>
+
+<!-- RASS -->
+<div class="card">
+<h3>🧠 RASS</h3>
+<select id="rass">
+<option value="-5">-5 Tidak respons</option>
+<option value="-4">-4 Sedasi dalam</option>
+<option value="-3">-3 Sedasi sedang</option>
+<option value="-2">-2 Sedasi ringan</option>
+<option value="-1">-1 Mengantuk</option>
+<option value="0">0 Sadar</option>
+<option value="1">+1 Gelisah</option>
+<option value="2">+2 Agitasi</option>
+<option value="3">+3 Agitasi berat</option>
+<option value="4">+4 Sangat agitasi</option>
+</select>
+</div>
+
+<!-- BPS -->
+<div class="card">
+<h3>💢 BPS</h3>
+<select id="p1"><option value="1">Wajah relaks</option><option value="4">Nyeri</option></select>
+<select id="p2"><option value="1">Diam</option><option value="4">Tarikan</option></select>
+<select id="p3"><option value="1">Toleransi</option><option value="4">Melawan</option></select>
+</div>
+
+<!-- APACHE -->
+<div class="card">
+<h3>📊 APACHE II</h3>
+<select id="temp"><option value="0">Suhu normal</option><option value="4">Ekstrem</option></select>
+<select id="map"><option value="0">MAP normal</option><option value="4">Syok</option></select>
+<select id="hr"><option value="0">HR normal</option><option value="4">Ekstrem</option></select>
+<select id="rr"><option value="0">RR normal</option><option value="4">Ekstrem</option></select>
+<select id="pao2"><option value="0">Oksigenasi baik</option><option value="4">Hipoksia</option></select>
+<select id="ph"><option value="0">pH normal</option><option value="4">Asidosis</option></select>
+<select id="na"><option value="0">Na normal</option><option value="4">Abnormal</option></select>
+<select id="k"><option value="0">K normal</option><option value="4">Abnormal</option></select>
+<select id="cr"><option value="0">Kreatinin normal</option><option value="4">Tinggi</option></select>
+<select id="hct"><option value="0">Hematokrit normal</option><option value="4">Abnormal</option></select>
+<select id="wbc"><option value="0">Leukosit normal</option><option value="4">Abnormal</option></select>
+<input id="gcs" type="number" value="15">
+<select id="age"><option value="0"><44</option><option value="6">≥75</option></select>
+<select id="chronic"><option value="0">Tidak</option><option value="5">Ya</option></select>
+</div>
+
+</div>
+
+<button class="btn-primary" onclick="hitung()">🔍 Analisis ICU</button>
+<button class="btn-secondary" onclick="window.print()">📄 Export PDF</button>
+
+<div id="hasil" class="result"></div>
+
+</div>
+
+<script>
+async function hitung(){
+
+let morse = +m1.value+ +m2.value+ +m3.value+ +m4.value+ +m5.value+ +m6.value;
+let braden = +b1.value+ +b2.value+ +b3.value+ +b4.value+ +b5.value+ +b6.value;
+let rassVal = +rass.value;
+let bps = +p1.value+ +p2.value+ +p3.value;
+
+let apache =
++temp.value + +map.value + +hr.value + +rr.value +
++pao2.value + +ph.value + +na.value + +k.value +
++cr.value + +hct.value + +wbc.value +
+(15-gcs.value) + +age.value + +chronic.value;
+
+// warna
+let cls = (v,t1,t2)=> v>=t2?"danger":v>=t1?"warning":"normal";
+
+hasil.innerHTML = `
+<h2>📋 HASIL ICU</h2>
+
+<div class="${cls(morse,25,45)}">Morse: ${morse}</div>
+<div class="${cls(braden*-1,-16,-12)}">Braden: ${braden}</div>
+<div class="${(rassVal>=2||rassVal<=-3)?"danger":"normal"}">RASS: ${rassVal}</div>
+<div class="${bps>=6?"danger":"normal"}">BPS: ${bps}</div>
+<div class="${cls(apache,15,25)}">APACHE II: ${apache}</div>
+
+<h3>📊 Interpretasi</h3>
+<ul>
+<li>Morse: ${morse>=45?"Risiko tinggi":morse>=25?"Sedang":"Rendah"}</li>
+<li>Braden: ${braden<=12?"Risiko tinggi":braden<=16?"Sedang":"Rendah"}</li>
+<li>RASS: ${rassVal<0?"Sedasi":rassVal==0?"Normal":"Agitasi"}</li>
+<li>BPS: ${bps>=6?"Nyeri":"Minimal"}</li>
+<li>APACHE: ${apache>=25?"Kritis":apache>=15?"Sedang":"Ringan"}</li>
+</ul>
+
+<h3>🤖 AI Dokter ICU</h3>
+<div id="chat" class="chat-box">
+<div class="chat-ai">⏳ Menganalisis kondisi pasien...</div>
+</div>
+`;
+
+// AI
+try{
+let res = await fetch("https://icu-ai.onrender.com/ai",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({data:`Morse ${morse}, Braden ${braden}, RASS ${rassVal}, BPS ${bps}, APACHE ${apache}`})
+});
+let json = await res.json();
+
+document.getElementById("chat").innerHTML += `
+<div class="chat-ai">👨‍⚕️ Dokter ICU:<br><br>${json.result}</div>
+`;
+
+}catch{
+document.getElementById("chat").innerHTML += `<div class="chat-ai">AI tidak tersedia</div>`;
+}
+
+}
+</script>
+
+</body>
+</html>
